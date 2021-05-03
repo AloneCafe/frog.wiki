@@ -12,7 +12,7 @@
    * [标签与跳转](#标签与跳转)
    * [关于粒度](#关于粒度)
    * [变量定义 &amp; 传送](#变量定义--传送)
-   * [立即数的传送](#立即数的传送)
+   * [直接型操作数栈指令](#直接型操作数栈指令)
    * [矢量的创建 &amp; 度量](#矢量的创建--度量)
    * [矢量的变址、解引用 &amp; 传送](#矢量的变址解引用--传送)
    * [基本算术运算](#基本算术运算)
@@ -156,11 +156,15 @@ SRAM 是程序中用于存放标量的空间，所谓标量一般就是指 FROG 
 
 
 
-## 立即数的传送
+## 直接型操作数栈指令
 
 * ```IPUSH gran imme```
 
   IPUSH 指令:  从 ```imme``` 立即数中取得粒度为 ```gran``` 的数据，将其压入操作数栈。(```imme``` 立即数将被汇编器随着指令本体一同被编码)
+
+* ```DUP gran```
+
+  DUP 指令:  将操作数栈顶的 ```gran``` 粒度的数据，复制一份相同的数据，再压入操作数栈顶。
 
 
 
@@ -429,6 +433,7 @@ SRAM 是程序中用于存放标量的空间，所谓标量一般就是指 FROG 
 | 00110011                                                | LEN    | 33                           |
 | 00110100  ggggdddd                                      | MKVEC  | 34 GD (维度D, 粒度G)         |
 | 01000000  gggg0000  ... (视粒度而定)                    | IPUSH  | 40 G0 ... (视粒度而定)       |
+| 01000001  gggg0000                                      | DUP    | 41 G0                        |
 | 01010000  gggg0000  rrrrrrrr rrrrrrrr rrrrrrrr rrrrrrrr | DEF    | 50 G0 RR RR RR RR (变量偏移) |
 | 01010001  gggg0000  rrrrrrrr rrrrrrrr rrrrrrrr rrrrrrrr | PUSH   | 51 G0 RR RR RR RR (变量偏移) |
 | 01010010  gggg0000  rrrrrrrr rrrrrrrr rrrrrrrr rrrrrrrr | POP    | 52 G0 RR RR RR RR (变量偏移) |
